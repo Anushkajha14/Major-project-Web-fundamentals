@@ -1,0 +1,319 @@
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #222;
+}
+
+
+/* Sticky Navigation Bar */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: #2b7a81;
+    color: white;
+
+    padding: 20px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+
+/* Logo */
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+
+/* Navigation Links */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #e68208;
+}
+
+
+/* Main Heading */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+
+    background: linear-gradient(
+        135deg, #111f4e, #0e9f6a
+    );
+
+    color: white;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* Room Sections */
+
+.room-section {
+    width: 90%;
+    max-width: 900px;
+
+    margin: 60px auto;
+    padding: 30px;
+
+    background-color: white;
+
+    border-radius: 15px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    text-align: center;
+}
+
+.room-section h2 {
+    color: #172554;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.room-section p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+
+/* Image Comparison Box */
+
+.comparison {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    cursor: ew-resize;
+    touch-action: none;
+
+    --position: 50%;
+}
+
+
+/* Both Images */
+
+.comparison img {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    top: 0;
+    left: 0;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* Before Image */
+
+.before {
+    z-index: 1;
+}
+
+
+/* After Image */
+
+.after {
+    z-index: 2;
+
+    clip-path: inset(
+        0 0 0 var(--position)
+    );
+}
+
+
+/* Image Labels */
+
+.label {
+    position: absolute;
+    top: 15px;
+
+    z-index: 5;
+
+    padding: 10px 18px;
+
+    background-color: #172554;
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    border-radius: 6px;
+}
+
+.before-label {
+    left: 15px;
+}
+
+.after-label {
+    right: 15px;
+}
+
+
+/* Slider Divider */
+
+.handle {
+    position: absolute;
+
+    top: 0;
+    left: var(--position);
+
+    width: 4px;
+    height: 100%;
+
+    background-color: white;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    cursor: ew-resize;
+}
+
+
+/* Round Slider Button */
+
+.handle::after {
+    content: "↔";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 45px;
+    height: 45px;
+
+    line-height: 41px;
+    text-align: center;
+
+    font-size: 22px;
+
+    background-color: white;
+    color: #172554;
+
+    border: 2px solid #172554;
+    border-radius: 50%;
+}
+
+
+/* Keyboard Focus */
+
+.handle:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 4px;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #172554;
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 15px;
+
+    line-height: 2;
+}
+
+footer h3 {
+    color: #fbbf24;
+    font-size: 24px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 55px 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .room-section {
+        width: 95%;
+        padding: 18px;
+        margin: 35px auto;
+    }
+
+    .room-section h2 {
+        font-size: 22px;
+    }
+
+    .comparison {
+        width: 100%;
+    }
+
+}
